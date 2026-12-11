@@ -44,7 +44,7 @@ def buscar_codigo(diccionario, codigo):
             return True
         return False
     
-def unidadesw_area(equipos, mantenimiento, area):
+def unidades_area(equipos, mantenimiento, area):
     total = 0
     for codigo in equipos:
         if equipos [codigo][2].lower() == area.lower():
@@ -56,3 +56,70 @@ def buscar_precio(equipos, mantenimiento, p_min, p_max):
     for codigo in mantenimiento:
         if p_min <=mantenimiento[codigo][0] <= p_max and mantenimiento [codigo][1] > 0:
             resultados.append(equipos[codigo][0] + "--" + codigo)
+    resultados.sort()
+    if len(resultados) ==0:
+        print("no hay nada en ese rango")
+    for resultado in resultados:
+        print(resultado)
+
+def actualizar_precio(mantenimiento, codigo, nuevo_precio):
+    if buscar_codigo(mantenimiento, codigo):
+        mantenimiento[codigo][0]= nuevo_precio
+        return True
+    return False
+
+def agregar_equipos(equipos, mantenimiento, codigo, nombre, area, marca, clasificacion, requiere_calibracion, proveedor, costo_revision, unidades_disponibles):
+    if buscar_codigo(equipos, codigo) or buscar_codigo(mantenimiento, codigo):
+        return False
+    equipos[codigo]=nombre
+    mantenimiento[codigo]=[area, marca, clasificacion, requiere_calibracion, proveedor, costo_revision, unidades_disponibles]
+    return True
+
+def eliminar_equipos(equipos, mantenimiento, codigo):
+    if buscar_codigo(equipos, codigo) and buscar_codigo(mantenimiento, codigo):
+        return True
+    return False
+
+while True:
+    print("1. unidades por area")
+    print("2. busqueda de equipos por rango de precio")
+    print("3. actualizar precio de equipo")
+    print("4. agregar equipo")
+    print("5. eliminar equipo")
+    print("6. salir")
+    opcion=leer_opciones()
+    if opcion ==1:
+        criterio=input("plataforma: ").string()
+        unidades_area(nombre, area, marca)
+    elif opcion == 2:
+        while True:
+            try:
+                p_min=int(input("minimo: "))
+                p_max=int(input("maximo: "))
+                if 0<= p_min<=p_max:
+                    break
+                print("incorrecto, rango invalido")
+            except ValueError:
+                print("tiene que poner numero entero")
+        buscar_precio(nombre, area, p_min, p_max)
+    elif opcion ==3:
+        seguir="s"
+        while seguir == "s":
+            codigo=input("codigo: ").strip().upper()
+            try:
+                precio=int(input("nuevo precio: "))
+                if precio <=0:
+                    print("precio no aceptado")
+                elif actualizar_precio(area, codigo, precio):
+                    print("precio actualizado")
+                else:
+                    print("no existe el codigo")
+            except ValueError:
+                print("ingrese un numero entero")
+            seguir=input("actualizar otro (s/n): ").strip().lower()
+            while not validar_sn(seguir):
+                seguir=input("ingrese s o n: ").strip().lower
+    elif opcion ==4:
+        codigo=input("codigo: ").strip().upper()
+        if not validar_texto(codigo) or buscar_codigo(nombre, codigo):
+            print("codigo incorrecto")
